@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
+import { KeycloakService } from 'keycloak-angular';
 import { App } from './app';
 
 describe('App', () => {
@@ -7,6 +8,17 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([])],
       declarations: [App],
+      providers: [
+        {
+          provide: KeycloakService,
+          useValue: {
+            isLoggedIn: () => false,
+            getUserRoles: () => [],
+            login: () => Promise.resolve(),
+            logout: () => Promise.resolve()
+          }
+        }
+      ]
     }).compileComponents();
   });
 
@@ -16,10 +28,10 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render navigation', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, frontend');
+    expect(compiled.querySelector('.navbar-brand')?.textContent).toContain('Navbar');
   });
 });
