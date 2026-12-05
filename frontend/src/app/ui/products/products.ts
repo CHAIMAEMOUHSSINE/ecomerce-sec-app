@@ -1,12 +1,13 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+
 @Component({
   selector: 'app-products',
   standalone: false,
   templateUrl: './products.html',
-  styleUrl: './products.css',
+  styleUrls: ['./products.css'],
 })
-export class Products {Products implements OnInit {
+export class Products implements OnInit {
   public products: any;
   constructor(private http: HttpClient) {}
   ngOnInit() {
@@ -14,4 +15,5 @@ export class Products {Products implements OnInit {
       next: data => this.products = data,
       error: err => console.log(err)
     });
-  }}
+  }
+}
