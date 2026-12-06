@@ -1,5 +1,9 @@
 "# ecomerce-sec-app" 
 create client in the keycloak
+For the Angular app, use client ID `ecom-client-ang` and configure:
+- Valid Redirect URIs: `http://localhost:4200/*`
+- Web Origins: `http://localhost:4200`
+
 ![img_1.png](img_1.png)
 ![img_2.png](img_2.png)
 create roles 
