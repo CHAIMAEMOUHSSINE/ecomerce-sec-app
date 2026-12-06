@@ -11,7 +11,9 @@ import {KeycloakAngularModule, KeycloakService} from 'keycloak-angular';
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
     keycloak.init({
-      config: { url: 'http://localhost:8080', realm: 'ecom-app-realm', clientId: 'app-client' },
+      config: { url: 'http://localhost:8080',
+        realm: 'glsid-realm',
+        clientId: 'ecom-client-ang' },
       initOptions: {
         onLoad: 'check-sso',
         silentCheckSsoRedirectUri: window.location.origin + '/assets/silent-check-sso.html'
