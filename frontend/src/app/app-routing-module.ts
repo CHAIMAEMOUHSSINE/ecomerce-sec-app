@@ -5,7 +5,8 @@ import { Customers } from './ui/customers/customers';
 import { Products } from './ui/products/products';
 
 const routes: Routes = [
-  { path: 'products', component: Products, canActivate: [AuthGuard], data: { roles: ['ADMIN'] } },
+  { path: '', redirectTo: 'products', pathMatch: 'full' },
+  { path: 'products', component: Products, canActivate: [AuthGuard], data: { roles: ['ADMIN', 'USER'] } },
   { path: 'customers', component: Customers, canActivate: [AuthGuard], data: { roles: ['USER'] } }
 ];
 

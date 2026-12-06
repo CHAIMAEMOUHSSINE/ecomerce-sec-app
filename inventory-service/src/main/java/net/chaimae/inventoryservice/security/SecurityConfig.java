@@ -23,7 +23,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .headers(h -> h.frameOptions(f -> f.disable()))   // pour la console H2
                 .authorizeHttpRequests(ar -> ar.requestMatchers( "/h2-console/**").permitAll())
-                .authorizeHttpRequests(ar -> ar.requestMatchers( "/api/products/**").hasAuthority("ADMIN"))
+                .authorizeHttpRequests(ar -> ar.requestMatchers("/api/products/**").hasAnyAuthority("ADMIN", "USER"))
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter( jwtAuthConverter )))
                 .authorizeHttpRequests(ar -> ar.anyRequest().authenticated())
                 .build();
